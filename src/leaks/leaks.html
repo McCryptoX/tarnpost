@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="leaksPageTitle">Leak-Check – Tarnpost</title>
+    <link rel="stylesheet" href="../options/options.css" />
+    <link rel="stylesheet" href="leaks.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <img
+          src="../../icons/icon48.png"
+          alt=""
+          width="40"
+          height="40"
+          class="page-icon"
+        />
+        <div>
+          <h1 data-i18n="leaksHeading">Leak-Check</h1>
+          <p class="subtitle" data-i18n="leaksSubtitle">
+            Welche Tarnadresse bekommt Post von Absendern, die nicht zur Website
+            gehören?
+          </p>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="checkTitle">
+        <h2 id="checkTitle" class="visually-hidden" data-i18n="leaksFormTitle">Prüfung starten</h2>
+        <form id="checkForm" class="check-form" novalidate>
+          <div class="field">
+            <label for="profileSelect" data-i18n="commonAccount">Konto</label>
+            <select id="profileSelect"></select>
+          </div>
+          <div class="field">
+            <label for="periodSelect" data-i18n="leaksPeriodLabel">Zeitraum</label>
+            <select id="periodSelect">
+              <option value="30" data-i18n="leaksPeriod30">Letzte 30 Tage</option>
+              <option value="90" selected data-i18n="leaksPeriod90">Letzte 90 Tage</option>
+              <option value="365" data-i18n="leaksPeriod365">Letztes Jahr</option>
+            </select>
+          </div>
+          <button id="startBtn" type="submit" class="btn btn-primary" data-i18n="leaksStartBtn">
+            Prüfen
+          </button>
+        </form>
+        <p class="hint privacy-note" data-i18n="leaksPrivacyNote">
+          Tarnpost liest dafür vom Mailserver nur Absender, Empfänger und Datum
+          der neuesten Mails (höchstens 2000), nie Betreff, Inhalt oder Anhänge.
+          Die Auswertung passiert nur in diesem Tab und wird nicht gespeichert;
+          gespeichert werden nur deine Freigaben („Gehört dazu“). Im Postfach
+          wird nichts verändert.
+        </p>
+        <div id="statusBox" class="status-box hidden" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="results" class="hidden" aria-label="Ergebnis" data-i18n-aria-label="leaksResultsAria">
+        <p id="summary" class="summary"></p>
+
+        <section aria-labelledby="suspiciousTitle">
+          <h2 id="suspiciousTitle" class="section-title"></h2>
+          <p id="noSuspicious" class="all-good hidden"></p>
+          <p class="hint" data-i18n="leaksForwardingHint">
+            Auch Post, die ein anderer Dienst nur weiterleitet, erscheint hier
+            mit dem Weiterleiter als Absender. Prüfe deshalb zuerst, ob die
+            Adresse über einen solchen Dienst läuft, bevor du sie ersetzt.
+          </p>
+          <ul id="suspiciousList" class="leak-list"></ul>
+        </section>
+
+        <details id="cleanDetails" class="group">
+          <summary id="cleanSummary"></summary>
+          <ul id="cleanList" class="leak-list compact"></ul>
+        </details>
+
+        <details id="unassignedDetails" class="group">
+          <summary id="unassignedSummary"></summary>
+          <p class="hint" data-i18n="leaksUnassignedHint">
+            Diese Adressen haben keine Website hinterlegt, deshalb kann Tarnpost
+            nicht beurteilen, ob die Absender passen. Im Popup lässt sich die
+            Website über „Bearbeiten“ ergänzen.
+          </p>
+          <ul id="unassignedList" class="leak-list compact"></ul>
+        </details>
+
+        <details id="silentDetails" class="group">
+          <summary id="silentSummary"></summary>
+          <p class="hint" data-i18n="leaksSilentHint">
+            Für diese Adressen wurde im gewählten Zeitraum keine zuordenbare
+            Mail gefunden. Verdeckt zugestellte Post (BCC ohne Umschlag-Kopfzeile)
+            kann Tarnpost nicht zuordnen. Nicht mehr benötigte Adressen kannst
+            du im Popup löschen, damit sie nicht weiter dein Kontingent belegen.
+          </p>
+          <ul id="silentList" class="plain-list"></ul>
+        </details>
+      </section>
+    </main>
+
+    <script type="module" src="leaks.js"></script>
+  </body>
+</html>

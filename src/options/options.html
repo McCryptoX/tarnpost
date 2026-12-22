@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="optionsPageTitle">Einstellungen – Tarnpost</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <img
+          src="../../icons/icon48.png"
+          alt=""
+          width="40"
+          height="40"
+          class="page-icon"
+        />
+        <div>
+          <h1>Tarnpost</h1>
+          <p class="subtitle" data-i18n="optionsSubtitle">
+            Konten für deinen selbst gehosteten Stalwart-Mailserver
+          </p>
+        </div>
+      </header>
+
+      <section class="accounts-section" aria-label="Konten" data-i18n-aria-label="optionsAccountsAria">
+        <div id="accountsList" class="accounts-list"></div>
+        <div id="addAccountArea"></div>
+      </section>
+
+      <section class="card feature-card" aria-labelledby="fieldSuggestTitle">
+        <div class="feature-row">
+          <div>
+            <h2 id="fieldSuggestTitle" data-i18n="optionsFieldSuggestTitle">Vorschläge in E-Mail-Feldern und Adresszähler</h2>
+            <p class="feature-desc" data-i18n="optionsFieldSuggestDesc">
+              Klickst du auf einer Website in ein leeres E-Mail-Feld, erscheint
+              dort ein kleines Tarnpost-Symbol. Darüber fügst du eine vorhandene
+              Tarnadresse ein oder erstellst eine neue. Am Tarnpost-Symbol in
+              der Browserleiste siehst du außerdem, wie viele aktive
+              Tarnadressen es für die Website gibt.
+            </p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="fieldSuggestToggle" />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="visually-hidden" data-i18n="optionsFieldSuggestTitle">Vorschläge in E-Mail-Feldern und Adresszähler</span>
+          </label>
+        </div>
+        <p class="hint">
+          <span data-i18n="optionsOpenHintBefore">Ein Klick auf das Symbol am Feld oder </span><code data-key="alt-down">Alt+↓</code><span data-i18n="optionsOpenHintAfter"> öffnet die Vorschläge. Von selbst öffnet sich nichts, damit Passwortmanager und automatische Vervollständigung ungestört bleiben.</span>
+        </p>
+        <p class="hint" data-i18n="optionsFieldSuggestPrivacy">
+          Dafür benötigt Tarnpost Zugriff auf alle HTTPS-Websites und führt dort
+          ein eigenes Skript aus, das E-Mail-Felder erkennt. Es liest keine
+          anderen Eingaben und sendet nichts an die Website. Eine Adresse sieht
+          die Website erst, wenn du sie einfügst. Ausschalten entfernt das
+          Skript und gibt den Zugriff zurück.
+        </p>
+        <div id="fieldSuggestStatus" class="status-box hidden" role="status"></div>
+      </section>
+
+      <section class="card feature-card" aria-labelledby="leakTitle">
+        <div class="feature-row">
+          <div>
+            <h2 id="leakTitle" data-i18n="optionsLeakTitle">Leak-Check</h2>
+            <p class="feature-desc" data-i18n="optionsLeakDesc">
+              Prüft, welche Tarnadresse Post von Absendern bekommt, die nicht
+              zur Website gehören – ein Hinweis, dass die Adresse weitergegeben
+              wurde oder in einem Datenleck steckt. Liest dafür nur Absender,
+              Empfänger und Datum der neuesten Mails.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="../leaks/leaks.html" target="_blank" data-i18n="optionsLeakOpenBtn">Leak-Check öffnen</a>
+        </div>
+      </section>
+
+      <section class="card info-card">
+        <h2 data-i18n="optionsSecurityTitle">Sicherheit &amp; Hinweise</h2>
+        <ul>
+          <li>
+            <strong data-i18n="optionsSecLocalStrong">Lokale Speicherung:</strong><span data-i18n="optionsSecLocalBody"> App-Passwörter und Refresh-Tokens bleiben im lokalen Browserspeicher. Tarnpost sendet sie nur an den eingerichteten Server oder ausdrücklich freigegebene Hosts.</span>
+          </li>
+          <li>
+            <strong data-i18n="optionsSecOAuthStrong">Anmeldung über den Server empfohlen:</strong><span data-i18n="optionsSecOAuthBody"> Dein Passwort gibst du nur auf der Anmeldeseite des Servers ein. Kurzlebige Tokens bleiben im Arbeitsspeicher. Beim Entfernen des Kontos versucht Tarnpost, den Zugangsschlüssel auf dem Server zu widerrufen.</span>
+          </li>
+          <li>
+            <strong data-i18n="optionsSecPwStrong">Alternative App-Passwort:</strong><span data-i18n="optionsSecPwBody"> Bietet dein Server keine OAuth-Anmeldung an, erstelle in der Stalwart-WebUI ein eigenes App-Passwort für Tarnpost – nie dein Hauptpasswort.</span>
+          </li>
+          <li>
+            <strong data-i18n="optionsSecRecvStrong">Nur Empfang:</strong><span data-i18n="optionsSecRecvBody"> Tarnadressen sind reine Empfangsadressen. Das Versenden über eine Tarnadresse wird vom Server und dieser Erweiterung nicht unterstützt.</span>
+          </li>
+          <li>
+            <strong data-i18n="optionsSecHostStrong">Server-Zugriff:</strong><span data-i18n="optionsSecHostBody"> Für die Serversuche prüft Tarnpost bis zu drei Hosts deiner E-Mail-Domain. Weitere JMAP- und OAuth-Hosts benötigen deine Freigabe.</span>
+          </li>
+          <li>
+            <strong data-i18n="optionsSecKeysStrong">Tastaturkürzel:</strong> <code data-key="alt-shift-t">Alt+Shift+T</code><span data-i18n="optionsSecKeysBody"> öffnet das Popup. In den Tastaturkürzeln für Erweiterungen kannst du zusätzlich ein Kürzel für „Neue Tarnadresse für aktuelle Website erstellen &amp; kopieren“ festlegen.</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

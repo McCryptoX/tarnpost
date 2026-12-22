@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Tarnpost · Newsletter-Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<style>
+  body { max-width: 40rem; margin: 8vh auto; font: 1rem/1.5 system-ui; padding: 1rem; color: #182033; }
+  footer { margin: 3rem 0 1rem; padding: 1.5rem; border: 1px solid #c5cbf0; border-radius: 12px; }
+  input, button { font: inherit; padding: .5rem; margin: .25rem 0; }
+  button { cursor: pointer; }
+  label, output { display: block; }
+  output { margin-top: .75rem; font-weight: bold; }
+</style>
+<h1>Newsletter-Test</h1>
+<p>Diese Seite sendet keine Daten. Beim Erstellen einer Tarnadresse verwendet die Erweiterung das eingerichtete Konto.</p>
+<ol>
+  <li>Mit aktivem Tarnpost den DOM-Test starten. Er prüft das leere Feld, setzt eine Testadresse und klickt auf „Anmelden“.</li>
+  <li>„Feld vorbereiten“ wählen. Über Tarnpost eine Maske einfügen. Dann „Eintrag prüfen“ wählen. Der Test ersetzt die Maske und prüft, ob der neue Wert bleibt.</li>
+  <li>Den DOM-Test wiederholen, während im Feld bereits Text steht. Tarnpost darf vorhandene Eingaben weder überschreiben noch ein Panel darüber öffnen.</li>
+</ol>
+<button id="run">DOM-Test starten</button>
+<button id="prepare">Feld vorbereiten</button>
+<button id="check">Eintrag prüfen</button>
+<footer>
+  <form>
+    <label for="newsletter">E-Mail für den Newsletter</label>
+    <input id="newsletter" name="email" type="email" required autocomplete="email" aria-expanded="false" aria-haspopup="listbox">
+    <button type="submit">Anmelden</button>
+  </form>
+</footer>
+<output role="status">Bereit</output>
+<script>
+  const field = document.querySelector("footer input[type=email]");
+  const submit = document.querySelector("footer button");
+  const statusLine = document.querySelector("output");
+  const testAddress = "automation@example.invalid";
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const events = [];
+  let submitted = false;
+  let changed = false;
+  const watch = new MutationObserver(() => { changed = true; });
+  for (const type of ["input", "change"]) field.addEventListener(type, () => events.push(type));
+  submit.addEventListener("click", () => events.push("click"));
+  field.form.addEventListener("submit", event => {
+    event.preventDefault();
+    events.push("submit");
+    submitted = field.value === testAddress;
+  });
+  function prepare() {
+    field.value = "";
+    events.length = 0;
+    submitted = false;
+    changed = false;
+    watch.observe(field, { attributes: true });
+    field.focus();
+    statusLine.textContent = "Feld bereit";
+  }
+  async function run(checkInsert) {
+    if (checkInsert) {
+      if (!field.validity.valid || field.value === testAddress || events.join() !== "input,change") {
+        statusLine.textContent = "Fehler beim Einfügen oder bei den Feldereignissen";
+        return;
+      }
+    } else prepare();
+    statusLine.textContent = "Prüfung läuft …";
+    await wait(600);
+    const rect = submit.getBoundingClientRect();
+    const covered = !submit.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+    events.length = 0;
+    field.value = testAddress;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    field.dispatchEvent(new Event("change", { bubbles: true }));
+    submit.click();
+    await wait(800);
+    watch.disconnect();
+    const ok = submitted && field.value === testAddress && events.join() === "input,change,click,submit";
+    statusLine.textContent = [
+      ok ? "DOM-Test bestanden" : "DOM-Test fehlgeschlagen",
+      covered ? "Button verdeckt" : "Button frei",
+      changed ? "Feldattribute verändert" : "Feldattribute unverändert",
+      events.join(" → ")
+    ].join(" · ");
+  }
+  document.querySelector("#prepare").onclick = prepare;
+  document.querySelector("#run").onclick = () => run(false);
+  document.querySelector("#check").onclick = () => run(true);
+</script>
+</html>

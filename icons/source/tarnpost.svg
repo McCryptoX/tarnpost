@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#5365ee"/>
+      <stop offset="55%" stop-color="#3745b8"/>
+      <stop offset="100%" stop-color="#20276e"/>
+    </linearGradient>
+    <linearGradient id="env" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef1ff"/>
+    </linearGradient>
+    <linearGradient id="mask" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f254f"/>
+      <stop offset="100%" stop-color="#10142f"/>
+    </linearGradient>
+    <linearGradient id="eye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#99f6d7"/>
+      <stop offset="100%" stop-color="#47d9a7"/>
+    </linearGradient>
+  </defs>
+  <!-- Squircle badge with subtle translucent rim for light & dark toolbars -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="5.5" y="5.5" width="117" height="117" rx="26.5" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Crisp white envelope -->
+  <rect x="19" y="34" width="90" height="64" rx="10" fill="url(#env)"/>
+  <!-- High-contrast envelope flap V -->
+  <path d="M26 42 L64 78 L102 42" fill="none" stroke="#4f5bd5" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle bottom fold ticks for depth -->
+  <path d="M25 91 L46 69 M103 91 L82 69" fill="none" stroke="#4f5bd5" stroke-opacity="0.28" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Sleek domino mask across upper third of envelope -->
+  <path fill="url(#mask)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" d="
+    M13 42
+    C20 29 44 27 64 36
+    C84 27 108 29 115 42
+    C118 50 110 61 93 62
+    C81 63 72 57 64 53
+    C56 57 47 63 35 62
+    C18 61 10 50 13 42 Z"/>
+  <!-- Mint-accented eye cutouts -->
+  <path fill="url(#eye)" d="M31 45 C36 39 47 40 52 47 C47 52 36 52 31 45 Z"/>
+  <path fill="url(#eye)" d="M97 45 C92 39 81 40 76 47 C81 52 92 52 97 45 Z"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg-s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5365ee"/>
+      <stop offset="100%" stop-color="#232b78"/>
+    </linearGradient>
+  </defs>
+  <!-- Badge -->
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bg-s)"/>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3"/>
+  <!-- Bold envelope -->
+  <rect x="14" y="34" width="100" height="72" rx="12" fill="#ffffff"/>
+  <!-- High-contrast thick flap V readable at 16x16 -->
+  <path d="M22 44 L64 84 L106 44" fill="none" stroke="#4f5bd5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sleek domino mask placed high -->
+  <path fill="#121735" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" d="
+    M8 42
+    C16 26 42 24 64 34
+    C86 24 112 26 120 42
+    C124 52 114 66 95 67
+    C81 68 72 60 64 56
+    C56 60 47 68 33 67
+    C14 66 4 52 8 42 Z"/>
+  <!-- Crisp mint eye slits -->
+  <path fill="#6ee7b7" d="M26 46 C33 38 47 39 53 48 C46 55 32 55 26 46 Z"/>
+  <path fill="#6ee7b7" d="M102 46 C95 38 81 39 75 48 C82 55 96 55 102 46 Z"/>
+</svg>

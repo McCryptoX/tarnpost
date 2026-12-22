@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tarnpost</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img
+          src="../../icons/icon32.png"
+          alt=""
+          width="22"
+          height="22"
+          class="brand-icon"
+        />
+        <span class="brand-title">Tarnpost</span>
+      </div>
+      <div class="topbar-controls">
+        <select
+          id="profileSelect"
+          class="profile-select"
+          aria-label="Konto wechseln"
+          data-i18n-aria-label="popupProfileSwitchAria"
+        ></select>
+        <button
+          id="refreshBtn"
+          type="button"
+          class="icon-btn"
+          title="Liste aktualisieren"
+          aria-label="Liste aktualisieren"
+          data-i18n-title="popupRefreshTitle"
+          data-i18n-aria-label="popupRefreshTitle"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+        <button
+          id="exportBtn"
+          type="button"
+          class="icon-btn"
+          title="Tarnadressen als CSV sichern"
+          aria-label="Tarnadressen als CSV sichern"
+          data-i18n-title="popupExportTitle"
+          data-i18n-aria-label="popupExportTitle"
+          disabled
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </button>
+        <button
+          id="leakBtn"
+          type="button"
+          class="icon-btn"
+          title="Leak-Check: Wer schreibt an welche Tarnadresse?"
+          aria-label="Leak-Check öffnen"
+          data-i18n-title="popupLeakTitle"
+          data-i18n-aria-label="popupLeakAria"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+            <path d="M12 8v4" />
+            <path d="M12 16h.01" />
+          </svg>
+        </button>
+        <button
+          id="optionsBtn"
+          type="button"
+          class="icon-btn"
+          title="Einstellungen öffnen"
+          aria-label="Einstellungen öffnen"
+          data-i18n-title="popupOptionsTitle"
+          data-i18n-aria-label="popupOptionsTitle"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.09H21a2 2 0 1 1 0 4h-.09c-.64.07-1.15.49-1.41 1.09Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="errorBanner" class="banner banner-error hidden" role="alert">
+        <div class="banner-body">
+          <p id="errorText" class="banner-text"></p>
+          <button
+            id="errorOptionsBtn"
+            type="button"
+            class="btn btn-sm btn-secondary hidden"
+            data-i18n="commonOpenSettings"
+          >
+            Einstellungen öffnen
+          </button>
+        </div>
+        <button
+          id="errorCloseBtn"
+          type="button"
+          class="banner-close"
+          aria-label="Fehlermeldung schließen"
+          data-i18n-aria-label="popupErrorCloseAria"
+        >
+          ×
+        </button>
+      </div>
+
+      <section id="setupCard" class="card setup-card hidden">
+        <h1 class="setup-title" data-i18n="popupSetupTitle">Konto noch nicht eingerichtet</h1>
+        <p class="setup-desc" data-i18n="popupSetupDesc">
+          Trage in den Einstellungen die Adresse deines Stalwart-Servers ein
+          und melde dich dort an, um Tarnadressen zu erstellen und zu
+          verwalten.
+        </p>
+        <button id="setupOptionsBtn" type="button" class="btn btn-primary" data-i18n="commonOpenSettings">
+          Einstellungen öffnen
+        </button>
+      </section>
+
+      <div id="mainContent" class="hidden">
+        <section class="site-section" aria-label="Für diese Website" data-i18n-aria-label="popupSiteAria">
+          <p id="createdResult" class="created-result hidden" role="status" data-i18n="popupCreatedLabel">Neue Adresse erstellt</p>
+          <div id="siteList" class="list-container"></div>
+        </section>
+
+        <section class="card create-card" aria-label="Neue Adresse erstellen" data-i18n-aria-label="popupCreateAria">
+          <button
+            id="createToggleBtn"
+            type="button"
+            class="create-toggle hidden"
+            aria-controls="createForm"
+            aria-expanded="false"
+            data-i18n="popupCreateAnother"
+          >
+            Weitere Adresse erstellen
+          </button>
+          <form id="createForm" novalidate>
+            <div class="field-grid">
+              <div class="field">
+                <label for="createDomain" data-i18n="popupWebsiteLabel">Website</label>
+                <input
+                  id="createDomain"
+                  type="text"
+                  placeholder="example.com"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label for="createDescription" data-i18n="popupDescriptionLabel">Beschreibung</label>
+                <input
+                  id="createDescription"
+                  type="text"
+                  placeholder="z. B. Newsletter"
+                  data-i18n-placeholder="popupDescriptionPlaceholder"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+            <div class="field-grid field-grid-prefix">
+              <div class="field">
+                <label for="createPrefix" data-i18n="popupPrefixLabel">Adress-Präfix (optional)</label>
+                <input
+                  id="createPrefix"
+                  type="text"
+                  placeholder="leer = zufällig"
+                  data-i18n-placeholder="popupPrefixPlaceholder"
+                  maxlength="64"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-describedby="prefixPreview"
+                />
+              </div>
+              <div class="field">
+                <label for="createExpiry" data-i18n="popupExpiryLabel">Ablauf</label>
+                <select id="createExpiry" aria-label="Ablaufdatum" data-i18n-aria-label="popupExpiryAria">
+                  <option value="" data-i18n="popupExpiryNone">Kein Ablauf</option>
+                  <option value="24h" data-i18n="popupExpiry24h">24 Stunden</option>
+                  <option value="7d" data-i18n="popupExpiry7d">7 Tage</option>
+                  <option value="30d" data-i18n="popupExpiry30d">30 Tage</option>
+                  <option value="90d" data-i18n="popupExpiry90d">90 Tage</option>
+                </select>
+              </div>
+            </div>
+            <span id="prefixPreview" class="hint preview-line"></span>
+            <p id="siteDuplicateHint" class="duplicate-hint hidden"></p>
+            <button
+              id="createBtn"
+              type="submit"
+              class="btn btn-primary btn-block"
+              data-i18n="popupCreateBtn"
+            >
+              Neue Adresse erstellen
+            </button>
+          </form>
+        </section>
+
+        <section class="list-section" aria-label="Bestehende Tarnadressen" data-i18n-aria-label="popupListAria">
+          <div class="search-row">
+            <div class="search-wrap">
+              <input
+                id="searchInput"
+                type="text"
+                role="searchbox"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Nach Website, Adresse oder Beschreibung filtern…"
+                aria-label="Nach Website, Adresse oder Beschreibung filtern"
+                data-i18n-placeholder="popupSearchPlaceholder"
+                data-i18n-aria-label="popupSearchPlaceholder"
+              />
+              <button
+                id="searchClearBtn"
+                type="button"
+                class="search-clear hidden"
+                title="Suche leeren"
+                aria-label="Suche leeren"
+                data-i18n-title="popupSearchClear"
+                data-i18n-aria-label="popupSearchClear"
+              >
+                ×
+              </button>
+            </div>
+            <span id="listCount" class="count-badge" title="Anzahl Adressen" data-i18n-title="popupCountTitle"
+              >0</span
+            >
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-pills" role="group" aria-label="Status filtern" data-i18n-aria-label="popupFilterAria">
+              <button
+                type="button"
+                class="pill is-active"
+                data-filter="all"
+                aria-pressed="true"
+                data-i18n="popupFilterAll"
+              >
+                Alle
+              </button>
+              <button
+                type="button"
+                class="pill"
+                data-filter="active"
+                aria-pressed="false"
+                data-i18n="popupFilterActive"
+              >
+                Aktiv
+              </button>
+              <button
+                type="button"
+                class="pill"
+                data-filter="disabled"
+                aria-pressed="false"
+                data-i18n="popupFilterDisabled"
+              >
+                Deaktiviert
+              </button>
+            </div>
+            <span id="statusSummary" class="status-summary"></span>
+          </div>
+
+          <div id="loadingState" class="state-box hidden" data-i18n="popupLoading">
+            Lade Tarnadressen…
+          </div>
+
+          <div id="emptyState" class="state-box hidden"></div>
+
+          <div id="listContainer" class="list-container"></div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

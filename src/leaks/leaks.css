@@ -1,0 +1,255 @@
+/* Leak-check page; builds on ../options/options.css (variables, cards, buttons). */
+
+:root {
+  --warning-bg: #fff3e0;
+  --warning-border: #f5c58a;
+  --warning-text: #9c4a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --warning-bg: rgba(245, 158, 11, 0.14);
+    --warning-border: rgba(251, 191, 36, 0.4);
+    --warning-text: #fbbf24;
+  }
+}
+
+.check-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.check-form .field {
+  margin: 0;
+  min-width: 180px;
+  flex: 1;
+}
+
+.check-form select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.check-form select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+
+.privacy-note {
+  margin: 12px 0 0;
+}
+
+.summary {
+  margin: 18px 2px 8px;
+  color: var(--text-muted);
+}
+
+.section-title {
+  margin: 18px 2px 10px;
+  font-size: 16px;
+}
+
+.all-good {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+.all-good.is-neutral {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.leak-list,
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.leak-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--warning-text);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+
+.leak-list.compact .leak-item {
+  border-left-color: var(--border);
+  padding: 8px 12px;
+}
+
+.leak-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.leak-email {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.leak-email .email-domain {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.leak-meta {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.badge-off {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+}
+
+.sender-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sender {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  font-size: 13px;
+}
+
+.sender.is-suspicious {
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+}
+
+.sender-site {
+  font-weight: 700;
+}
+
+.sender.is-suspicious .sender-site {
+  color: var(--warning-text);
+}
+
+.sender-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sender-example {
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+
+.leak-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.leak-result {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.leak-result.ok {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+}
+
+.leak-result.error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+.leak-result code {
+  font-weight: 700;
+}
+
+.leak-result a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.group {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.group summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.group[open] summary {
+  margin-bottom: 10px;
+}
+
+.group .hint {
+  margin: 0 0 10px;
+}
+
+.plain-list li {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
