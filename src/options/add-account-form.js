@@ -417,6 +417,10 @@ export function buildAddAccountCard({
         isBusy: () => busy,
         setBusy,
         onRetryApproval: () => runAddOAuthFlow(origin),
+        onWithoutLeakCheck: () => {
+          mailCheck.checked = false;
+          return runAddOAuthFlow(origin);
+        },
       }
     );
     if (!flowResult) {

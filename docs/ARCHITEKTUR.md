@@ -2,7 +2,7 @@
 
 [← Zurück zur Übersicht](../README.md)
 
-Stand: 22.12.2026 (Manifest-Version `2.3.7`, inkl. automatischer Server-Suche, lokalem CSV-Export, optionalem Symbol-Zähler, Deutsch/Englisch über `_locales` und Firefox-Paketierung).
+Stand: 28.12.2026 (Manifest-Version `2.3.8`, inkl. automatischer Server-Suche, lokalem CSV-Export, optionalem Symbol-Zähler, Deutsch/Englisch über `_locales` und Firefox-Paketierung).
 Dieses Dokument beschreibt den Aufbau, alle Datenformate, Wire-Protokolle, Sicherheitsinvarianten und Modulschnittstellen so präzise, dass Entwickler:innen die Erweiterung vollständig nachvollziehen, erweitern oder neu bauen können.
 
 ---
@@ -321,7 +321,7 @@ Array von `${baseUrl}\0${username}`-Strings. Verhindert automatische Wiederholun
 - **Pre-registered Client + RFC-7591-Fallback:**
   1. Zuerst `POST <device_authorization_endpoint>` mit `client_id=tarnpost`.
   2. Bei `HTTP 401` / `error: "invalid_client"`: Fallback auf dynamische Registrierung (`POST <registration_endpoint>` mit `redirect_uris: ["http://127.0.0.1/tarnpost"]`, `grant_types: ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code"]`, `response_types: ["code"]`, `token_endpoint_auth_method: "none"`, `scope: offline_access settings [+ mail bei Opt-in]`). Bestehende `swc1.…`-Clients werden wiederverwendet, solange Origin, Endpoint und `registeredScope` übereinstimmen (Alt-Clients mit `full` triggern Neuregistrierung!).
-  3. Bei `invalid_scope` oder `unauthorized_client` für `tarnpost`: **kein** stiller Fallback, sondern lokalisierte Fehlermeldung.
+  3. Bei `invalid_scope` oder `unauthorized_client` für `tarnpost`: **kein** stiller Fallback, sondern lokalisierte Fehlermeldung. War der Leak-Check angehakt, bietet sie zusätzlich `Ohne Leak-Check anmelden` an (nur Scope `settings`).
 - **Hinweis für Server-Admins (optional, entfernt „unverified“):** Unter *Management → Directory → OAuth Clients*: `clientId: tarnpost`, `description: Tarnpost`, `secret` leer, `scopes: settings, mail`, `grantTypes: authorizationCode, refreshToken, deviceCode`, `redirectUris: http://127.0.0.1/tarnpost`, optional `logo` als `data:image/…`.
 - **Polling & Abbruch:** Öffnet `verification_uri_complete` in Popup-Fenster (`520×760`). `authorization_pending` pollt weiter, `slow_down`, Netzfehler und `5xx` ohne OAuth-Fehlercode erhöhen das Intervall um `+5s`; weiter geht es höchstens bis zum Ablauf des Codes. Fensterschluss (`isWindowClosed`) macht die nächste reguläre Abfrage zur letzten, „Abbrechen“ beendet per `AbortController` sofort ohne weitere Abfrage.
 - **Token-Refresh & Rotation:** `getAccessToken` prüft `expiresAt - 60000 > Date.now()`. Refresh läuft exklusiv unter `navigator.locks.request("tarnpost-oauth-<profileId>", ...)`. Nach einem `401` wird genau einmal mit `forceRefresh: true, failedToken` erneuert und der Request wiederholt. Ein rotierter Refresh-Token wird sofort gespeichert.

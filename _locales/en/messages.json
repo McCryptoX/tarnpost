@@ -263,6 +263,7 @@
   "optionsOAuthConfirmLine": {"message": "Sign in and approve. The window will close automatically afterward."},
   "optionsOAuthShowWindowBtn": {"message": "Show sign-in window"},
   "optionsOAuthChecking": {"message": "Sign-in confirmed, checking access…"},
+  "optionsLoginWithoutLeakBtn": {"message": "Sign in without Leak Check"},
   "optionsOAuthFailed": {"message": "Sign-in failed."},
   "leaksPageTitle": {"message": "Leak Check – Tarnpost"},
   "leaksHeading": {"message": "Leak Check"},

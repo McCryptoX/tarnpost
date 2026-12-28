@@ -131,6 +131,8 @@ export function createTestEnv(initialOptions = {}) {
     apiOrigin: "https://mail.example.com",
     allowPreregistered: true,
     preregisteredDeviceError: null,
+    // Scopes the client "tarnpost" may request; null allows all.
+    preregisteredScopes: null,
     scopesSupported: [
       "offline_access",
       "urn:stalwart:oauth:scope:settings",
@@ -307,6 +309,10 @@ export function createTestEnv(initialOptions = {}) {
         }
         if (!server.allowPreregistered) {
           return makeResponse(401, { error: "invalid_client" });
+        }
+        const allowed = server.preregisteredScopes;
+        if (allowed && String(form.scope || "").split(" ").some((s) => s !== "offline_access" && !allowed.includes(s))) {
+          return makeResponse(400, { error: "invalid_scope" });
         }
       } else if (!server.registeredClients.has(clientId)) {
         return makeResponse(401, { error: "invalid_client" });

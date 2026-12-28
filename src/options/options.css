@@ -419,8 +419,17 @@ body {
   margin-bottom: 2px;
 }
 
+/* Buttons sit below the message, not inside its last line. */
+.status-box > strong {
+  display: block;
+}
+
 .status-action {
   margin-top: 8px;
+}
+
+.status-action + .status-action {
+  margin-left: 8px;
 }
 
 .oauth-option {

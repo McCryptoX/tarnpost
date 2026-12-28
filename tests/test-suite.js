@@ -1842,6 +1842,32 @@ const TESTS = [
     },
   },
   {
+    name: "Server entzieht Freigabe (invalid_grant): abgemeldet statt scheinbar angemeldet",
+    async run() {
+      const env = createTestEnv({ grantedOrigins: ["https://mail.example.com"] });
+      env.install();
+      const restoreTimers = createFastTimerOverride();
+      try {
+        const baseUrl = "https://mail.example.com";
+        const oauth = await signInWithOAuth({ id: "acc_revoked", baseUrl, oauth: null }, { scopeLevel: "settings+mail" });
+        const { profile } = await addProfile({
+          id: "acc_revoked", label: "Mein Konto", baseUrl, username: "alice@beispiel.de", authType: "oauth", oauth,
+        });
+        const token = await getAccessToken(profile);
+        env.server.validRefreshTokens.clear();
+        await assertRejectsCode(() => getAccessToken(profile, { forceRefresh: true, failedToken: token }), "AUTH_ERROR", "Freigabe entzogen");
+        const saved = (await loadConfig()).profiles.acc_revoked;
+        assertEqual(saved.oauth.signedIn, false, "signedIn muss false sein");
+        assertEqual(saved.oauth.refreshToken, "", "Totes Refresh-Token muss weg sein");
+        assertEqual(saved.label, "Mein Konto", "Kontoname bleibt");
+        await assertRejectsCode(() => getAccessToken(saved), "AUTH_ERROR", "Weiterer Versuch");
+        assertEqual(env.counters.tokenRefresh, 1, "Kein weiterer Refresh an den Server");
+      } finally {
+        restoreTimers();
+      }
+    },
+  },
+  {
     name: "Zweit-Domain-Freigabe pro Konto, Widerruf & Bereinigung beim Entfernen",
     async run() {
       const env = createTestEnv({
@@ -2980,6 +3006,93 @@ if (typeof document !== "undefined") {
         card.remove();
       }
     }),
+  });
+  // Clicks through a login with leak check on a server that no longer allows
+  // mail access, then takes the offered way without it.
+  const loginWithoutLeakCheck = async (env, root, start) => {
+    const scopes = () => env.requests
+      .filter((r) => r.url.endsWith("/auth/device"))
+      .map((r) => new URLSearchParams(r.body).get("scope").includes(SCOPE_MAIL));
+    const waitFor = async (fn, label) => {
+      for (let i = 0; i < 200; i++) {
+        const value = fn();
+        if (value) return value;
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+      throw new Error("Timeout: " + label);
+    };
+    env.server.preregisteredScopes = [SCOPE_SETTINGS];
+    chrome.tabs = { onRemoved: { addListener() {}, removeListener() {} }, create: async () => ({ id: 1 }), remove: async () => {} };
+    const before = scopes().length;
+    start();
+    const button = await waitFor(() => [...root.querySelectorAll(".status-action")]
+      .find((b) => b.textContent === "Ohne Leak-Check anmelden"), "Ausweg nach invalid_scope");
+    assert(root.textContent.includes("invalid_scope"), "Die Ursache bleibt sichtbar");
+    // The click handler that started the first login must have finished.
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    button.click();
+    button.click();
+    return { waitFor, asked: () => scopes().slice(before).join() };
+  };
+  TESTS.push({
+    name: "Kontokarte: ohne Mail-Scope bietet sie die Anmeldung ohne Leak-Check an",
+    async run() {
+      const { buildAccountCard } = await import("../src/options/account-card.js");
+      for (const signedIn of [true, false]) {
+        await withTestAccount(async ({ profile, env }) => {
+          await saveProfile(profile.id, { oauth: { ...profile.oauth, signedIn } });
+          const saved = (await loadConfig()).profiles[profile.id];
+          let config = await loadConfig();
+          let notice = "";
+          const card = buildAccountCard(saved, {
+            isActive: true, totalCount: 1, registerAccessRefresher() {}, getConfig: () => config,
+            requestHostAccess: async () => true,
+            onConfigChanged: (next, extra) => { config = next; notice = extra.notice; },
+            initialFocusAction: "relogin",
+          });
+          document.body.appendChild(card);
+          try {
+            const login = card.querySelector(signedIn ? ".account-drawer .btn-primary" : ".account-actions .btn-primary");
+            assertEqual(login.textContent, "Neu anmelden", "Anmeldeknopf");
+            const { waitFor, asked } = await loginWithoutLeakCheck(env, card, () => login.click());
+            await waitFor(() => notice, "Anmeldung gespeichert");
+            assertEqual(asked(), "true,false", "Zweiter Versuch genau einmal und ohne Mail");
+            assertEqual(env.counters.register, 0, "Kein dynamischer Client");
+            const { oauth } = (await loadConfig()).profiles[profile.id];
+            assertEqual([oauth.signedIn, oauth.scopeLevel, oauth.clientKind].join(), "true,settings,preregistered", "Neue Anmeldung");
+          } finally {
+            card.remove();
+          }
+        });
+      }
+    },
+  });
+  TESTS.push({
+    name: "Neues Konto: ohne Mail-Scope geht es ohne Leak-Check weiter",
+    async run() {
+      const { buildAddAccountCard } = await import("../src/options/add-account-form.js");
+      const env = createTestEnv({ grantedOrigins: ["https://mail.example.com"] });
+      env.install();
+      const restoreTimers = createFastTimerOverride();
+      let added = null;
+      const card = buildAddAccountCard({
+        canCancel: true, requestHostAccess: async () => true, onAccountAdded: (config) => { added = config; },
+      });
+      document.body.appendChild(card);
+      try {
+        card.querySelector("#add-baseUrl").value = "https://mail.example.com";
+        card.querySelector("#add-oauthMail").checked = true;
+        const login = [...card.querySelectorAll("button")].find((b) => b.textContent === "Bei Stalwart anmelden");
+        const { waitFor, asked } = await loginWithoutLeakCheck(env, card, () => login.click());
+        await waitFor(() => added, "Konto angelegt");
+        assertEqual(asked(), "true,false", "Zweiter Versuch genau einmal und ohne Mail");
+        assertEqual(card.querySelector("#add-oauthMail").checked, false, "Häkchen ist entfernt");
+        assertEqual(getProfilesList(added)[0].oauth.scopeLevel, "settings", "Nur Tarnadressen");
+      } finally {
+        card.remove();
+        restoreTimers();
+      }
+    },
   });
   TESTS.push({
     name: "Kontokarte zeigt abgelehnten Hostzugriff und verhindert Doppelklick",

@@ -263,6 +263,7 @@
   "optionsOAuthConfirmLine": {"message": "Melde dich an und bestätige. Das Fenster schließt sich danach von selbst."},
   "optionsOAuthShowWindowBtn": {"message": "Anmeldefenster zeigen"},
   "optionsOAuthChecking": {"message": "Anmeldung bestätigt, prüfe Zugriff …"},
+  "optionsLoginWithoutLeakBtn": {"message": "Ohne Leak-Check anmelden"},
   "optionsOAuthFailed": {"message": "Anmeldung fehlgeschlagen."},
   "leaksPageTitle": {"message": "Leak-Check – Tarnpost"},
   "leaksHeading": {"message": "Leak-Check"},

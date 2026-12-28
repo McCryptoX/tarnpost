@@ -8,10 +8,13 @@ import { addStatusButton, hostOf, showStatus } from "./ui-helpers.js";
  * Runs the OAuth device flow inside a dedicated popup window.
  * Caller MUST have already requested host permission for `profileStub.baseUrl`
  * as the first await of its click handler.
+ *
+ * If the server refuses mail access (`invalid_scope`), the user can repeat the
+ * login without the leak check: `onWithoutLeakCheck` starts it.
  */
 export async function performOAuthPopupFlow(
   profileStub,
-  { scopeLevel, statusEl, requestHostAccess, onApproveOrigin, onRetryApproval, isBusy, setBusy }
+  { scopeLevel, statusEl, requestHostAccess, onApproveOrigin, onRetryApproval, onWithoutLeakCheck, isBusy, setBusy }
 ) {
   const controller = new AbortController();
   let authWindowId = null;
@@ -153,6 +156,30 @@ export async function performOAuthPopupFlow(
       err?.message || t("optionsOAuthFailed", [], "Anmeldung fehlgeschlagen."),
       true
     );
+    if (err?.details === "invalid_scope" && scopeLevel === "settings+mail" && onWithoutLeakCheck) {
+      const plainBtn = addStatusButton(
+        statusEl,
+        t("optionsLoginWithoutLeakBtn", [], "Ohne Leak-Check anmelden"),
+        async () => {
+          if (isBusy() || !plainBtn.isConnected) {
+            return;
+          }
+          setBusy(true);
+          plainBtn.disabled = true;
+          try {
+            await onWithoutLeakCheck();
+          } catch (retryErr) {
+            showStatus(
+              statusEl,
+              retryErr?.message || t("optionsOAuthFailed", [], "Anmeldung fehlgeschlagen."),
+              true
+            );
+          } finally {
+            setBusy(false);
+          }
+        }
+      );
+    }
     if (err?.code === "API_HOST_APPROVAL" && err.details && onRetryApproval) {
       const foreignOrigin = err.details;
       const host = hostOf(foreignOrigin);

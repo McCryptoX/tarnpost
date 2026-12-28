@@ -320,6 +320,11 @@ export function buildAccountCard(
     const origin = normalizeBaseUrl(profile.baseUrl);
     // Keep an unverified login isolated from the account used by open tabs.
     const accessId = generateProfileId();
+    const loginWithoutLeakCheck = () => {
+      const mailCheck = drawer.querySelector('input[type="checkbox"]');
+      if (mailCheck) mailCheck.checked = false;
+      return runOAuthLogin({ scopeLevel: "settings", triggerBtn, onRetry: loginWithoutLeakCheck });
+    };
     const flowResult = await performOAuthPopupFlow(
       { ...profile, baseUrl: origin, accessId },
       {
@@ -330,6 +335,7 @@ export function buildAccountCard(
         isBusy: () => cardBusy,
         setBusy: (value) => { cardBusy = value; },
         onRetryApproval: onRetry,
+        onWithoutLeakCheck: loginWithoutLeakCheck,
       }
     );
     if (!flowResult) {

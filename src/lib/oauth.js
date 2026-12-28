@@ -688,6 +688,9 @@ export async function getAccessToken(profile, { forceRefresh = false, failedToke
           if (stored) {
             await updateProfileOAuth(profileId, { signedIn: false, refreshToken: "" }, oauth.refreshToken);
           }
+        } else if (stored && err.details === "invalid_grant") {
+          // The server withdrew this login for good: show it as signed out.
+          await updateProfileOAuth(profileId, { signedIn: false, refreshToken: "" }, oauth.refreshToken);
         }
       }
       throw err;

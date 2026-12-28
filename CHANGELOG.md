@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2.3.8
+
+- Entzieht der Server eine Anmeldung, zeigt Tarnpost das Konto sofort als „Nicht angemeldet“. Bisher wirkte es in den Einstellungen weiter angemeldet.
+- Erlaubt der Server den E-Mail-Zugriff für den Leak-Check nicht, gibt es direkt an der Meldung den Knopf „Ohne Leak-Check anmelden“.
+- Knöpfe in Meldungen stehen auf einer eigenen Zeile unter dem Text.
+
 ## 2.3.7
 
 Erste öffentliche Version.

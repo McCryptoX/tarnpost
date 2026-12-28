@@ -38,7 +38,7 @@ Download the right package from the [releases page](../../releases/latest).
 
 ### Chrome, Edge, Brave and other Chromium browsers
 
-1. Download `tarnpost-2.3.7.zip` and unpack it into a folder that can stay where it is.
+1. Download `tarnpost-2.3.8.zip` and unpack it into a folder that can stay where it is.
 2. Open `chrome://extensions` and turn on **Developer mode** at the top right.
 3. Click **Load unpacked** and select the folder.
 
@@ -46,7 +46,7 @@ There are no automatic updates. For a new version, replace the contents of the f
 
 ### Firefox (temporary only)
 
-1. Download `tarnpost-2.3.7-firefox.zip`. You don't need to unpack it.
+1. Download `tarnpost-2.3.8-firefox.zip`. You don't need to unpack it.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on** and select the ZIP file.
 

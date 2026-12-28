@@ -38,7 +38,7 @@ Lade das passende Paket von der [Release-Seite](../../releases/latest).
 
 ### Chrome, Edge, Brave und andere Chromium-Browser
 
-1. Lade `tarnpost-2.3.7.zip` herunter und entpacke es in einen Ordner, der dort bleiben kann.
+1. Lade `tarnpost-2.3.8.zip` herunter und entpacke es in einen Ordner, der dort bleiben kann.
 2. Öffne `chrome://extensions` und schalte oben rechts den **Entwicklermodus** ein.
 3. Klicke auf **Entpackte Erweiterung laden** und wähle den Ordner aus.
 
@@ -46,7 +46,7 @@ Updates kommen nicht automatisch. Ersetze für eine neue Version den Inhalt des 
 
 ### Firefox (nur vorübergehend)
 
-1. Lade `tarnpost-2.3.7-firefox.zip` herunter. Entpacken ist nicht nötig.
+1. Lade `tarnpost-2.3.8-firefox.zip` herunter. Entpacken ist nicht nötig.
 2. Öffne `about:debugging#/runtime/this-firefox`.
 3. Klicke auf **Temporäres Add-on laden** und wähle die ZIP-Datei aus.
 
